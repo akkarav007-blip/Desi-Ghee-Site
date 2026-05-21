@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Golden Cow | Pure Desi Ghee</title>
+  <!-- Google Fonts + Font Awesome 6 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #FFFCF5;
+      color: #2D2418;
+      scroll-behavior: smooth;
+      line-height: 1.5;
+    }
+
+    h1, h2, h3, .logo, .testimonial-text {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* navigation */
+    .navbar {
+      background: #FFF9EF;
+      backdrop-filter: blur(0);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.02), 0 1px 2px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid #F5E6D3;
+    }
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding: 1rem 0;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #B76E2E;
+      letter-spacing: -0.5px;
+    }
+    .logo span {
+      color: #E6B422;
+      font-weight: 800;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #4A3728;
+      transition: 0.2s;
+      font-size: 1rem;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: #C17A2E;
+    }
+    .cart-icon {
+      background: #F8EDE3;
+      padding: 8px 12px;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+    .cart-icon i {
+      margin-right: 6px;
+      color: #C17A2E;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background: #D9A13B;
+      border: none;
+      padding: 12px 28px;
+      font-weight: 700;
+      font-size: 1rem;
+      border-radius: 40px;
+      color: #2A2418;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: inline-block;
+      text-align: center;
+      font-family: 'Inter', sans-serif;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+    .btn-primary:hover {
+      background: #C28A2E;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(193, 122, 46, 0.25);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #D9A13B;
+      padding: 10px 24px;
+      border-radius: 40px;
+      font-weight: 600;
+      color: #B76E2E;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-outline:hover {
+      background: #D9A13B;
+      color: #2A2418;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(102deg, #FFF0E0 0%, #FEEBD9 100%);
+      padding: 4rem 0 5rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2rem;
+    }
+    .hero-content {
+      flex: 1.2;
+    }
+    .hero-badge {
+      background: rgba(217, 161, 59, 0.15);
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #A45F27;
+      margin-bottom: 1rem;
+    }
+    .hero-content h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #3E2A1F;
+      margin-bottom: 1rem;
+    }
+    .hero-content p {
+      font-size: 1.1rem;
+      color: #5A3F2C;
+      margin: 1.5rem 0;
+      max-width: 550px;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 1.8rem;
+      margin-top: 2rem;
+    }
+    .stat h3 {
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: 1.7rem;
+      color: #C17A2E;
+    }
+    .hero-image {
+      flex: 0.9;
+      text-align: center;
+    }
+    .hero-image img {
+      max-width: 100%;
+      border-radius: 40px;
+      box-shadow: 0 25px 40px -12px rgba(0,0,0,0.2);
+      transition: transform 0.3s;
+    }
+    
+    /* section titles */
+    .section-title {
+      text-align: center;
+      font-size: 2.3rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: #3E2A1F;
+    }
+    .section-sub {
+      text-align: center;
+      color: #7B5A3E;
+      max-width: 700px;
+      margin: 0 auto 3rem auto;
+    }
+
+    /* product grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0 2rem;
+    }
+    .product-card {
+      background: white;
+      border-radius: 28px;
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      border: 1px solid #F5E6D9;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 25px 35px -12px rgba(158, 98, 28, 0.2);
+      border-color: #EED5B0;
+    }
+    .product-img {
+      height: 260px;
+      overflow: hidden;
+      background: #FEF5EA;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .product-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: 0.4s;
+    }
+    .product-card:hover .product-img img {
+      transform: scale(1.04);
+    }
+    .product-info {
+      padding: 1.5rem;
+    }
+    .product-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .product-desc {
+      color: #6C4E35;
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+      line-height: 1.4;
+    }
+    .price {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #C17A2E;
+      margin: 0.5rem 0;
+    }
+    .rating {
+      color: #F4B642;
+      letter-spacing: 2px;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+    .add-to-cart {
+      width: 100%;
+      background: #FCF6E8;
+      border: 1px solid #EADABC;
+      padding: 10px;
+      border-radius: 60px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: 0.2s;
+      cursor: pointer;
+      color: #8B5A2B;
+    }
+    .add-to-cart:hover {
+      background: #D9A13B;
+      border-color: #D9A13B;
+      color: white;
+    }
+
+    /* benefits */
+    .benefits {
+      background: #FFF7ED;
+      margin: 4rem 0;
+      padding: 3rem 0;
+      border-radius: 60px;
+    }
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+    .benefit-card {
+      text-align: center;
+      padding: 1rem;
+    }
+    .benefit-icon {
+      background: #FFF0E0;
+      width: 80px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 60px;
+      margin: 0 auto 1.2rem;
+      font-size: 2.5rem;
+      color: #C17A2E;
+    }
+    .benefit-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.6rem;
+    }
+
+    /* testimonial */
+    .testimonial {
+      background: #FFF3E6;
+      border-radius: 48px;
+      padding: 3rem 2rem;
+      margin: 3rem 0;
+      text-align: center;
+    }
+    .quote-icon {
+      font-size: 3rem;
+      color: #E6B422;
+      opacity: 0.6;
+      margin-bottom: 1rem;
+    }
+    .testimonial-text {
+      font-size: 1.5rem;
+      font-style: italic;
+      max-width: 800px;
+      margin: 0 auto 1rem;
+      color: #422F1F;
+    }
+    .customer {
+      margin-top: 1rem;
+      font-weight: 600;
+    }
+    
+    /* contact section */
+    .contact {
+      background: #FFFFFF;
+      border-radius: 48px;
+      padding: 2.5rem;
+      margin: 3rem 0;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.02);
+      border: 1px solid #F4E2CF;
+    }
+    .contact-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .contact-info {
+      flex: 1;
+    }
+    .contact-info h3 {
+      font-size: 1.8rem;
+      margin-bottom: 0.7rem;
+    }
+    .contact-detail {
+      margin: 1rem 0;
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+    .newsletter {
+      flex: 1;
+      background: #FFFBF5;
+      padding: 1.5rem;
+      border-radius: 32px;
+    }
+    .input-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+    .input-group input {
+      flex: 1;
+      padding: 12px 18px;
+      border-radius: 60px;
+      border: 1px solid #E6D5C0;
+      background: white;
+      font-family: inherit;
+    }
+    footer {
+      text-align: center;
+      padding: 2rem 0 2rem;
+      border-top: 1px solid #F0E0D0;
+      margin-top: 2rem;
+      color: #6F553C;
+    }
+    .social-icons a {
+      color: #A57137;
+      margin: 0 12px;
+      font-size: 1.4rem;
+      transition: 0.2s;
+      display: inline-block;
+    }
+    .social-icons a:hover {
+      color: #D9A13B;
+      transform: translateY(-3px);
+    }
+    @media (max-width: 800px) {
+      .nav-container {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .hero-content h1 {
+        font-size: 2.5rem;
+      }
+      .hero-grid {
+        flex-direction: column;
+      }
+      .container {
+        padding: 0 20px;
+      }
+      .section-title {
+        font-size: 1.9rem;
+      }
+      .testimonial-text {
+        font-size: 1.2rem;
+      }
+    }
+    @media (max-width: 550px) {
+      .nav-links {
+        gap: 1rem;
+        justify-content: center;
+      }
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .btn-scroll {
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container nav-container">
+    <div class="logo">Golden<span>Cow</span> <span style="font-size: 1rem;">· desi ghee</span></div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#products">Ghee</a>
+      <a href="#benefits">Benefits</a>
+      <a href="#contact">Contact</a>
+      <div class="cart-icon"><i class="fas fa-store"></i> Shop</div>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge"><i class="fas fa-leaf"></i> Traditional Bilona Method</div>
+        <h1>Pure Desi Ghee<br>Rooted in Ancient Wisdom</h1>
+        <p>Hand-churned, grass-fed cow ghee made with love using 5000-year-old Vedic process. A2 protein, rich in Omega-3 & butyrate.</p>
+        <div class="hero-stats">
+          <div class="stat"><h3>100%</h3><span>Natural</span></div>
+          <div class="stat"><h3>0%</h3><span>Preservatives</span></div>
+          <div class="stat"><h3>✓ A2</h3><span>Desi Cow Milk</span></div>
+        </div>
+        <div style="margin-top: 2rem;">
+          <button class="btn-primary btn-scroll" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})"><i class="fas fa-shopping-bag"></i> Explore Ghee</button>
+          <button class="btn-outline" style="margin-left: 1rem;" onclick="alert('📞 Call us: +91 98765 43210 | Free shipping across India')">Learn More</button>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.pexels.com/photos/6315270/pexels-photo-6315270.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Glass jar of pure desi ghee" loading="eager">
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Section -->
+  <div class="container" id="products">
+    <div style="margin: 4rem 0 1rem 0;">
+      <h2 class="section-title">Our Finest Desi Ghee Collection</h2>
+      <p class="section-sub">Authentic taste, rich aroma, and golden texture — crafted in small batches for purity.</p>
+    </div>
+    <div class="products-grid">
+      <!-- Product 1 -->
+      <div class="product-card">
+        <div class="product-img"><img src="https://images.pexels.com/photos/6768790/pexels-photo-6768790.jpeg?auto=compress&cs=tinysrgb&w=400" alt="A2 Desi Ghee Jar"></div>
+        <div class="product-info">
+          <div class="product-title">A2 Bilona Ghee</div>
+          <div class="product-desc">Traditional 36-hour churning process, sourced from Gir cows. Granular texture, nutty flavour.</div>
+          <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i> 4.9 (2.1k)</div>
+          <div class="price">₹699 <span style="font-size: 0.8rem; font-weight: normal;">/ 500ml</span></div>
+          <button class="add-to-cart" data-name="A2 Bilona Ghee" data-price="699"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+        </div>
+      </div>
+      <!-- Product 2 -->
+      <div class="product-card">
+        <div class="product-img"><img src="https://images.pexels.com/photos/6709399/pexels-photo-6709399.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Organic Grass-Fed Ghee"></div>
+        <div class="product-info">
+          <div class="product-title">Grass-Fed Organic Ghee</div>
+          <div class="product-desc">Pasture raised cows, high CLA content. Lab tested for purity & antioxidants.</div>
+          <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> 5.0 (1.8k)</div>
+          <div class="price">₹849 <span style="font-size: 0.8rem;">/ 500ml</span></div>
+          <button class="add-to-cart" data-name="Grass-Fed Organic Ghee" data-price="849"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+        </div>
+      </div>
+      <!-- Product 3 -->
+      <div class="product-card">
+        <div class="product-img"><img src="https://images.pexels.com/photos/6852716/pexels-photo-6852716.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Herbal Infused Ghee"></div>
+        <div class="product-info">
+          <div class="product-title">Ayurvedic Infused Ghee</div>
+          <div class="product-desc">Infused with Ashwagandha & Tulsi — immunity booster, stress relief. 100% natural.</div>
+          <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> 4.8 (980)</div>
+          <div class="price">₹999 <span style="font-size: 0.8rem;">/ 375ml</span></div>
+          <button class="add-to-cart" data-name="Ayurvedic Infused Ghee" data-price="999"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+        </div>
+      </div>
+      <!-- Product 4 -->
+      <div class="product-card">
+        <div class="product-img"><img src="https://images.pexels.com/photos/5488305/pexels-photo-5488305.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Gold Reserve Desi Ghee"></div>
+        <div class="product-info">
+          <div class="product-title">Gold Reserve Desi Ghee</div>
+          <div class="product-desc">Single-origin, slow-cooked for 48h. Rich in DHA & Vitamin A. Heirloom recipe.</div>
+          <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i> 4.7 (1.2k)</div>
+          <div class="price">₹1,199 <span style="font-size: 0.8rem;">/ 500ml</span></div>
+          <button class="add-to-cart" data-name="Gold Reserve Desi Ghee" data-price="1199"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Benefits Section -->
+  <section id="benefits" class="container benefits">
+    <h2 class="section-title">Why Desi Ghee is a Superfood</h2>
+    <p class="section-sub">Centuries of Ayurvedic wisdom + modern nutrition science.</p>
+    <div class="benefits-grid">
+      <div class="benefit-card"><div class="benefit-icon"><i class="fas fa-fire"></i></div><h3>Boosts Metabolism</h3><p>Rich in butyrate, supports gut health & digestion.</p></div>
+      <div class="benefit-card"><div class="benefit-icon"><i class="fas fa-heartbeat"></i></div><h3>Heart Friendly</h3><p>High in healthy fats & Omega-3 (DHA) for brain & heart.</p></div>
+      <div class="benefit-card"><div class="benefit-icon"><i class="fas fa-seedling"></i></div><h3>Lactose Free</h3><p>Pure ghee has casein & lactose removed — gentle for sensitive tummies.</p></div>
+      <div class="benefit-card"><div class="benefit-icon"><i class="fas fa-hand-sparkles"></i></div><h3>Ayurvedic Rasayana</h3><p>Rejuvenates tissues, improves immunity & Ojas.</p></div>
+    </div>
+  </section>
+
+  <!-- Testimonial -->
+  <div class="container">
+    <div class="testimonial">
+      <div class="quote-icon"><i class="fas fa-quote-right"></i></div>
+      <div class="testimonial-text">“After trying 5 different brands, Golden Cow's Desi Ghee is the closest to my grandmother’s homemade. The aroma and granular texture take me back to my roots. Absolutely pure!”</div>
+      <div class="customer">— Priya Mehta, Wellness Coach</div>
+      <div style="margin-top: 1.5rem;"><i class="fas fa-star" style="color: #E6B422;"></i><i class="fas fa-star" style="color: #E6B422;"></i><i class="fas fa-star" style="color: #E6B422;"></i><i class="fas fa-star" style="color: #E6B422;"></i><i class="fas fa-star" style="color: #E6B422;"></i> Verified Buyer</div>
+    </div>
+  </div>
+
+  <!-- Contact & Newsletter -->
+  <div class="container" id="contact">
+    <div class="contact">
+      <div class="contact-flex">
+        <div class="contact-info">
+          <h3><i class="fas fa-ghee"></i> Let’s talk ghee & tradition</h3>
+          <p>We’d love to hear from you — whether it’s bulk orders, franchise or just ghee stories.</p>
+          <div class="contact-detail"><i class="fas fa-phone-alt" style="color:#D9A13B;"></i> +91 98675 12345</div>
+          <div class="contact-detail"><i class="fas fa-envelope" style="color:#D9A13B;"></i> hello@goldencow.in</div>
+          <div class="contact-detail"><i class="fas fa-map-marker-alt" style="color:#D9A13B;"></i> Jaipur, Rajasthan — India’s Ghee Hub</div>
+        </div>
+        <div class="newsletter">
+          <h4><i class="fas fa-gift"></i> Get 10% off your first order</h4>
+          <p>Subscribe to receive traditional recipes & exclusive ghee offers.</p>
+          <div class="input-group">
+            <input type="email" placeholder="Your email address" id="subEmail">
+            <button class="btn-primary" id="subscribeBtn" style="padding: 10px 22px;">Subscribe <i class="fas fa-arrow-right"></i></button>
+          </div>
+          <p style="font-size: 0.75rem; margin-top: 12px;">No spam, just pure ghee love.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="social-icons">
+    <a href="#"><i class="fab fa-instagram"></i></a>
+    <a href="#"><i class="fab fa-facebook"></i></a>
+    <a href="#"><i class="fab fa-youtube"></i></a>
+    <a href="#"><i class="fab fa-twitter"></i></a>
+  </div>
+  <p style="margin-top: 1rem;">© 2025 Golden Cow Desi Ghee — Crafted with heritage & purity. All rights reserved.</p>
+  <p style="margin-top: 0.5rem; font-size: 0.8rem;"><i class="fas fa-seedling"></i> Sustainably sourced | Bilona method | Handcrafted in small batches</p>
+</footer>
+
+<script>
+  // Add to Cart demo interactive alert
+  const addBtns = document.querySelectorAll('.add-to-cart');
+  addBtns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const productName = btn.getAttribute('data-name') || 'Desi Ghee';
+      const productPrice = btn.getAttribute('data-price') || '699';
+      alert(`✨ ${productName} added to cart! ✨\n🛒 Price: ₹${productPrice}\n💡 This is a demo — proceed to checkout (simulated).`);
+      // Optional micro interaction: change button text temporarily
+      const originalHTML = btn.innerHTML;
+      btn.innerHTML = '<i class="fas fa-check"></i> Added!';
+      setTimeout(() => {
+        btn.innerHTML = originalHTML;
+      }, 1200);
+    });
+  });
+
+  // Newsletter subscription demo
+  const subscribeBtn = document.getElementById('subscribeBtn');
+  if(subscribeBtn) {
+    subscribeBtn.addEventListener('click', () => {
+      const emailInput = document.getElementById('subEmail');
+      const email = emailInput.value.trim();
+      if(email && email.includes('@') && email.includes('.')) {
+        alert(`🎉 Thanks for subscribing! A sweet 10% discount code "GHEE10" has been sent to ${email} (demo).`);
+        emailInput.value = '';
+      } else {
+        alert('Please enter a valid email address to receive offers and ghee wisdom 💛');
+      }
+    });
+  }
+
+  // Optional navigation active on scroll (lightweight)
+  const sections = document.querySelectorAll('section, #products');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    const scrollPos = window.scrollY + 120;
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop;
+      const sectionHeight = section.clientHeight;
+      if(scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+        current = section.getAttribute('id');
+      }
+    });
+    if(document.getElementById('products') && scrollPos >= document.getElementById('products').offsetTop - 80) current = 'products';
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      const href = link.getAttribute('href').substring(1);
+      if(href === current) link.classList.add('active');
+    });
+  });
+
+  // Smooth scroll for all anchor links
+  document.querySelectorAll('.nav-links a, .btn-scroll').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const targetId = this.getAttribute('href');
+      if(targetId && targetId.startsWith('#')) {
+        e.preventDefault();
+        const targetElem = document.querySelector(targetId);
+        if(targetElem) {
+          targetElem.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    });
+  });
+</script>
+</body>
+</html>
